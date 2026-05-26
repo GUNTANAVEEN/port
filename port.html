@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Interactive portfolio website of Gunta Naveen, a full-stack developer with Python, Django, React, JavaScript, SQL, and AI/ML project experience." />
+  <title>Naveen Fullstack Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
+
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3.5rem);
+      --text-3xl: clamp(2.7rem, 1.1rem + 4vw, 5.4rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-20: 5rem;
+      --space-24: 6rem;
+
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #edeae5;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+
+      --color-text: #28251d;
+      --color-text-muted: #6f6b64;
+      --color-text-faint: #9d9891;
+      --color-text-inverse: #f9f8f4;
+
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #dbe8e5;
+      --color-success: #437a22;
+      --color-orange: #da7101;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.85rem;
+      --radius-xl: 1.1rem;
+      --radius-2xl: 1.6rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 2px RGBA(40,37,29,0.05);
+      --shadow-md: 0 10px 30px RGBA(40,37,29,0.08);
+      --shadow-lg: 0 18px 44px RGBA(40,37,29,0.12);
+      --shadow-glow: 0 18px 60px RGBA(1,105,111,0.16);
+
+      --font-display: 'Cabinet Grotesque', 'Segue UI', sans-serif;
+      --font-body: 'General Sans', 'Arial', sans-serif;
+
+      --content-wide: 1180px;
+      --transition: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #201f1d;
+      --color-surface-offset: #262523;
+      --color-border: #393836;
+      --color-divider: #2a2927;
+
+      --color-text: #ece9e4;
+      --color-text-muted: #b1ada7;
+      --color-text-faint: #7d7973;
+      --color-text-inverse: #1f1c19;
+
+      --color-primary: #4f98a3;
+      --color-primary-hover: #66afba;
+      --color-primary-highlight: #213438;
+      --color-success: #81ba5e;
+      --color-orange: #fdab43;
+
+      --shadow-sm: 0 1px 2px RGBA(0,0,0,0.22);
+      --shadow-md: 0 12px 32px RGBA(0,0,0,0.34);
+      --shadow-lg: 0 18px 44px RGBA(0,0,0,0.42);
+      --shadow-glow: 0 18px 60px RGBA(79,152,163,0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      width: 36rem;
+      height: 36rem;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(80px);
+      z-index: -1;
+      opacity: 0.35;
+    }
+
+    body::before {
+      top: -10rem;
+      right: -8rem;
+      background: color-mix(in srgb, var(--color-primary) 22%, transparent);
+      animation: floatBlob 14s ease-in-out infinite;
+    }
+
+    body::after {
+      bottom: -14rem;
+      left: -10rem;
+      background: color-mix(in srgb, var(--color-orange) 16%, transparent);
+      animation: floatBlob 16s ease-in-out infinite reverse;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color var(--transition), background var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: var(--space-3);
+    }
+
+    .skip-link:focus {
+      left: var(--space-3);
+      background: var(--color-surface);
+      padding: var(--space-2) var(--space-3);
+      z-index: 100;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--content-wide));
+      margin-inline: auto;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .brand svg {
+      width: 42px;
+      height: 42px;
+      color: var(--color-primary);
+      transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand:hover svg {
+      transform: rotate(-8deg) scale(1.04);
+    }
+
+    .brand span {
+      font-family: var(--font-display);
+      font-size: var(--text-lg);
+      letter-spacing: -0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      padding: 0.7rem 0.95rem;
+      border-radius: var(--radius-full);
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--color-primary);
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+    }
+
+    .theme-toggle {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      display: grid;
+      place-items: center;
+    }
+
+    main section {
+      padding: clamp(var(--space-12), 8vw, var(--space-24)) 0;
+      position: relative;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.03;
+      letter-spacing: -0.045em;
+    }
+
+    h1 {
+      font-size: var(--text-3xl);
+      max-width: 11ch;
+      margin: var(--space-5) 0;
+    }
+
+    h2 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-4);
+    }
+
+    h3 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+    }
+
+    p {
+      max-width: 68ch;
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(var(--space-8), 6vw, var(--space-16));
+      align-items: center;
+    }
+
+    .hero-copy p {
+      color: var(--color-text-muted);
+    }
+
+    .type-line {
+      min-height: 2rem;
+      margin: -0.2rem 0 var(--space-5);
+      font-size: var(--text-lg);
+      color: var(--color-primary);
+      font-weight: 600;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 0.08em;
+      height: 1.05em;
+      background: currentColor;
+      vertical-align: -0.12em;
+      animation: blink 1s steps(1) infinite;
+      margin-left: 0.15rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+    }
+
+    .btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      border: 1px solid var(--color-border);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-primary);
+    }
+
+    .hero-panel {
+      background: linear-gradient(180deg, var(--color-surface), var(--color-surface-2));
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .codebar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-4) var(--space-5);
+      border-bottom: 1px solid var(--color-divider);
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--color-border);
+    }
+
+    .dot:nth-child(1) { background: #d48a6c; }
+    .dot:nth-child(2) { background: #d7b25f; }
+    .dot:nth-child(3) { background: #74a05e; }
+
+    .code {
+      padding: var(--space-6);
+      display: grid;
+      gap: var(--space-4);
+      font-size: var(--text-sm);
+    }
+
+    .line {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: var(--space-3);
+      align-items: start;
+    }
+
+    .line span {
+      color: var(--color-text-faint);
+    }
+
+    .token-key { color: var(--color-primary); }
+    .token-val { color: var(--color-success); }
+    .token-text { color: var(--color-text-muted); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .metric {
+      padding: var(--space-4);
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      backdrop-filter: blur(10px);
+    }
+
+    .metric strong,
+    .stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      color: var(--color-primary);
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-3);
+      margin-bottom: var(--space-8);
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .card {
+      background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      content-visibility: auto;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: auto -20% -35% auto;
+      width: 10rem;
+      height: 10rem;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      filter: blur(14px);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: color-mix(in srgb, var(--color-primary) 24%, var(--color-border));
+    }
+
+    .card p,
+    .timeline p {
+      color: var(--color-text-muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .chip {
+      padding: 0.75rem 1rem;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      transition: transform var(--transition), border-color var(--transition), color var(--transition);
+    }
+
+    .chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(var(--space-6), 5vw, var(--space-12));
+      align-items: start;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    .stat {
+      padding: var(--space-4);
+      border-radius: var(--radius-xl);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+
+    .stat:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .timeline {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .timeline-item {
+      padding: var(--space-5);
+      border-radius: var(--radius-2xl);
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline-item::after {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--color-primary), transparent);
+      opacity: 0.6;
+    }
+
+    .timeline-item .meta {
+      display: inline-block;
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5);
+    }
+
+    .project-card {
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-4);
+      align-items: start;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .project-tags span {
+      padding: 0.45rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-offset);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .spotlight {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--color-primary) 14%, transparent), transparent 28%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      pointer-events: none;
+    }
+
+    .card:hover .spotlight {
+      opacity: 1;
+    }
+
+    .contact-box {
+      padding: clamp(var(--space-6), 5vw, var(--space-10));
+      border-radius: var(--radius-2xl);
+      background: linear-gradient(135deg, var(--color-surface), var(--color-surface-2));
+      border: 1px solid var(--color-border);
+      display: grid;
+      gap: var(--space-4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-box::before {
+      content: "";
+      position: absolute;
+      inset: -30% auto auto 65%;
+      width: 18rem;
+      height: 18rem;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+      filter: blur(30px);
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-links a {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-full);
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+    }
+
+    .contact-links a:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      padding: var(--space-8) 0 var(--space-12);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      border-top: 1px solid var(--color-divider);
+      padding-top: var(--space-6);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 800ms ease, transform 800ms ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .progress-wrap {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+      border: 1px solid var(--color-border);
+      backdrop-filter: blur(12px);
+      z-index: 40;
+    }
+
+    .progress-wrap svg {
+      width: 42px;
+      height: 42px;
+      transform: rotate(-90deg);
+    }
+
+    .progress-wrap circle {
+      fill: none;
+      stroke-width: 4;
+    }
+
+    .progress-wrap .track {
+      stroke: color-mix(in srgb, var(--color-text) 12%, transparent);
+    }
+
+    .progress-wrap .bar {
+      stroke: var(--color-primary);
+      stroke-line-cap: round;
+      stroke-dasharray: 113;
+      stroke-dash offset: 113;
+      transition: stroke-dash offset 120ms linear;
+    }
+
+    .progress-wrap span {
+      position: absolute;
+      font-size: 0.7rem;
+      color: var(--color-primary);
+      font-weight: 700;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(1rem, -1rem, 0) scale(1.08); }
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .about-grid,
+      .cards-3,
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      h1 {
+        max-width: 12ch;
+      }
+
+      .progress-wrap {
+        width: 46px;
+        height: 46px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="header">
+    <div class="container nav">
+      <a href="#home" class="brand" aria-label="Gunta Naveen home">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GN logo">
+          <path d="M14 16h18c11 0 18 7 18 16s-7 16-18 16H20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M20 32h18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 18v28" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>Gunta Naveen</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button class="theme-toggle" type="button" aria-label="Switch theme" data-theme-toggle>
+        <span aria-hidden="true">☾</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Full-stack developer • Python • Django • React</span>
+          <h1>I build practical web products with clean code and real user focus.</h1>
+          <div class="type-line">
+            <span id="typed-role"></span><span class="cursor"></span>
+          </div>
+          <p>
+            I’m Gunta Naveen, a full-stack developer from Hyderabad with a B.Tech in Artificial Intelligence and Machine Learning. I work across Python, Django, React, JavaScript, and SQL, and I enjoy building applications that combine solid backend logic with clear front-end experiences.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-secondary" href="#contact">Contact me</a>
+          </div>
+          <div class="metrics reveal" aria-label="Quick metrics">
+            <div class="metric"><strong data-count="5">0</strong><span class="muted">Core stack areas</span></div>
+            <div class="metric"><strong data-count="4">0</strong><span class="muted">Featured project tracks</span></div>
+            <div class="metric"><strong data-count="3">0</strong><span class="muted">Primary focus zones</span></div>
+          </div>
+        </div>
+
+        <aside class="hero-panel reveal tilt-card" aria-label="Developer summary">
+          <div class="codebar">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <div class="code">
+            <div class="line"><span>1</span><div><span class="token-key">name</span>: <span class="token-val">"Gunta Naveen"</span></div></div>
+            <div class="line"><span>2</span><div><span class="token-key">role</span>: <span class="token-val">"Full-stack Developer"</span></div></div>
+            <div class="line"><span>3</span><div><span class="token-key">degree</span>: <span class="token-val">"B.Tech in AI & ML"</span></div></div>
+            <div class="line"><span>4</span><div><span class="token-key">stack</span>: <span class="token-text">[Python, Django, React, JavaScript, SQL]</span></div></div>
+            <div class="line"><span>5</span><div><span class="token-key">focus</span>: <span class="token-val">"Web apps, automation, applied AI"</span></div></div>
+            <div class="line"><span>6</span><div><span class="token-key">location</span>: <span class="token-val">"Hyderabad, Telangana"</span></div></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="reveal">
+          <div class="section-head">
+            <span class="eyebrow">Profile</span>
+            <h2>Developer profile</h2>
+            <p class="muted">
+              I’m focused on becoming a strong software developer by building practical full-stack projects, improving code quality, and learning tools that are useful in real jobs and production workflows.
+            </p>
+          </div>
+
+          <div class="stats" aria-label="Quick highlights">
+            <div class="stat"><strong>Full stack</strong><span>Frontend and backend development across modern web tools.</span></div>
+            <div class="stat"><strong>AI/ML</strong><span>Academic background with hands-on project exposure.</span></div>
+            <div class="stat"><strong>Builder mindset</strong><span>Interested in applications, automation, and problem solving.</span></div>
+          </div>
+        </div>
+
+        <div class="timeline reveal">
+          <article class="timeline-item">
+            <span class="meta">Education</span>
+            <h3>B.Tech in Artificial Intelligence and Machine Learning</h3>
+            <p>Built a foundation in programming, data, and machine learning while continuing to grow toward full-stack software development.</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="meta">Development focus</span>
+            <h3>Python, Django, React, JavaScript, SQL</h3>
+            <p>Comfortable working with backend logic, APIs, UI components, database design, and day-to-day coding workflows in VS Code and PyCharm.</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="meta">Career direction</span>
+            <h3>Web applications and automation</h3>
+            <p>Interested in creating useful products, improving user experience, and applying AI/ML understanding where it adds real value.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Skills</span>
+          <h2>Core technologies</h2>
+          <p class="muted">
+            These are the tools and areas I work with most often while building projects and improving my development workflow.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="card reveal tilt-card">
+            <div class="spotlight"></div>
+            <h3>Frontend</h3>
+            <p>React, JavaScript, HTML, CSS, responsive UI design, component-based development, and clean user-facing interfaces.</p>
+          </article>
+
+          <article class="card reveal tilt-card">
+            <div class="spotlight"></div>
+            <h3>Backend</h3>
+            <p>Python, Django, REST-oriented thinking, business logic, server-side workflows, email automation, and structured application design.</p>
+          </article>
+
+          <article class="card reveal tilt-card">
+            <div class="spotlight"></div>
+            <h3>Data and tools</h3>
+            <p>SQL, database modeling, Git/GitHub, VS Code, PyCharm, and practical development habits for debugging and iteration.</p>
+          </article>
+        </div>
+
+        <div class="chip-row reveal" style="margin-top: var(--space-6);">
+          <span class="chip">Python</span>
+          <span class="chip">Django</span>
+          <span class="chip">React</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">SQL</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">Git & GitHub</span>
+          <span class="chip">AI / ML Basics</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Projects</span>
+          <h2>Selected work</h2>
+          <p class="muted">
+            These project summaries are based on your background and can be expanded with GitHub links, live demos, screenshots, and exact outcomes.
+          </p>
+        </div>
+
+        <div class="project-grid">
+          <article class="card project-card reveal tilt-card">
+            <div class="spotlight"></div>
+            <div class="project-top">
+              <div>
+                <h3>E-commerce Web Application</h3>
+                <p>Developed a dynamic e-commerce application with interactive product logic, pricing-related functionality, input handling, and user-focused web behavior.</p>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span>JavaScript</span>
+              <span>Web Development</span>
+              <span>UI Logic</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal tilt-card">
+            <div class="spotlight"></div>
+            <div class="project-top">
+              <div>
+                <h3>Virtual Mouse and Keyboard</h3>
+                <p>Designed a hands-free system using CNN concepts, OpenCV, and TensorFlow to detect hand gestures from a webcam and map them to computer interactions.</p>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span>CNN</span>
+              <span>OpenCV</span>
+              <span>TensorFlow</span>
+              <span>Computer Vision</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal tilt-card">
+            <div class="spotlight"></div>
+            <div class="project-top">
+              <div>
+                <h3>Django + React Full-stack Apps</h3>
+                <p>Worked on backend APIs, serializers, models, and frontend components while improving understanding of full-stack architecture and practical application flow.</p>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span>Django</span>
+              <span>React</span>
+              <span>APIs</span>
+              <span>SQL</span>
+            </div>
+          </article>
+
+          <article class="card project-card reveal tilt-card">
+            <div class="spotlight"></div>
+            <div class="project-top">
+              <div>
+                <h3>Python Automation Work</h3>
+                <p>Explored Python-based automation tasks such as email workflows and utility scripting to reduce repetitive manual steps and improve productivity.</p>
+              </div>
+            </div>
+            <div class="project-tags">
+              <span>Python</span>
+              <span>Automation</span>
+              <span>Email Workflow</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let’s build something useful.</h2>
+          <p class="muted">
+            This section is ready for your real email, LinkedIn, GitHub, resume link, and project demo links. Update the placeholders below with your actual details.
+          </p>
+          <div class="contact-links">
+            <a href="mailto:naniyadav9288@gmail.com">naniyadav9288@gmail.com</a>
+            <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="#home">Back to top</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="progress-wrap" type="button" aria-label="Scroll to top" id="scrollTopBtn">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="track" cx="22" cy="22" r="18"></circle>
+      <circle class="bar" cx="22" cy="22" r="18"></circle>
+    </svg>
+    <span>↑</span>
+  </button>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>Gunta Naveen — Full-stack Developer Portfolio</p>
+      <p>Built as a responsive single-page portfolio.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggle = document.querySelector('[data-theme-toggle]');
+      let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      root.setAttribute('data-theme', theme);
+
+      function syncIcon() {
+        toggle.querySelector('span').textContent = theme === 'dark' ? '☀' : '☾';
+      }
+
+      syncIcon();
+
+      toggle.addEventListener('click', function () {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', theme);
+        syncIcon();
+      });
+
+      const roles = ['Full-stack Developer', 'Django Builder', 'React Learner', 'Problem Solver'];
+      const typedRole = document.getElementById('typed-role');
+      let roleIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function typeLoop() {
+        const current = roles[roleIndex];
+        typedRole.textContent = deleting
+          ? current.slice(0, charIndex--)
+          : current.slice(0, charIndex++);
+
+        if (!deleting && charIndex === current.length + 1) {
+          deleting = true;
+          setTimeout(typeLoop, 1100);
+          return;
+        }
+
+        if (deleting && charIndex < 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+
+        setTimeout(typeLoop, deleting ? 45 : 90);
+      }
+
+      typeLoop();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+      const counters = document.querySelectorAll('[data-count]');
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const el = entry.target;
+          const target = Number(el.dataset.count);
+          let count = 0;
+          const step = Math.max(1, Math.ceil(target / 30));
+
+          function tick() {
+            count += step;
+            if (count >= target) {
+              el.textContent = target;
+            } else {
+              el.textContent = count;
+              requestAnimationFrame(tick);
+            }
+          }
+
+          tick();
+          counterObserver.unobserve(el);
+        });
+      }, { threshold: 0.7 });
+
+      counters.forEach((counter) => counterObserver.observe(counter));
+
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        card.addEventListener('mouseover', (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotateY = (px - 0.5) * 10;
+          const rotateX = (0.5 - py) * 10;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouse leave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('mouseover', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const navLinks = [...document.querySelectorAll('.nav-links a')];
+
+      function setActiveLink() {
+        const scrolly = window.scrollY + 120;
+        sections.forEach((section) => {
+          const top = section.offsetTop;
+          const height = section.offsetHeight;
+          if (scrolly >= top && scrolly < top + height) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${section.id}`);
+            });
+          }
+        });
+      }
+
+      window.addEventListener('scroll', setActiveLink);
+      setActiveLink();
+
+      const progress = document.querySelector('.progress-wrap .bar');
+      const scrollBtn = document.getElementById('scrollTopBtn');
+      const circumference = 113;
+
+      function updateScrollProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progressValue = docHeight > 0 ? scrollTop / docHeight : 0;
+        progress.style.strokeDashoffset = circumference - (circumference * progressValue);
+        scrollBtn.style.opacity = scrollTop > 200 ? '1' : '0.6';
+      }
+
+      window.addEventListener('scroll', updateScrollProgress);
+      updateScrollProgress();
+
+      scrollBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>
